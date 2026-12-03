@@ -1,6 +1,6 @@
 # Lapar Wheel
 
-Built4You episode 1. Allow location (or pick an area), set how far you'll go, filter by cuisine or JAKIM-certified halal, then spin. It lands on one real place that's open now, with a link to open it in Maps. Near me works anywhere; halal mode and the area picker are greater Kota Kinabalu only. `docs/spec.md` is the source of truth for scope.
+Built4You episode 1. Allow location (or pick an area), set how far you'll go, filter by cuisine, then spin. It lands on one real place that's open now, with a link to open it in Maps. Near me works anywhere; the area picker is greater Kota Kinabalu only. Halal mode was deferred from v1 on 2026-12-02 (see Halal). `docs/spec.md` is the source of truth for scope.
 
 @AGENTS.md
 
@@ -70,6 +70,8 @@ CI runs audit, lint, typecheck, test and build on every PR. Run all of them befo
 
 ## Halal
 
+Deferred from v1 on 2026-12-02: it isn't built, and there's no `content/certified.ts` yet. Don't build it until I ask. When it is built, greater KK only, these rules apply, and so do the halal lines under Near me.
+
 - A place is "JAKIM-certified" only when it's on my certified list (`content/certified.ts`, the `Certified` type in `docs/spec.md`) and its `expiry` hasn't passed.
 - The label is "JAKIM-certified, expires [date]", never just "halal". Uncertified places get no halal label at all.
 - Never inferred: not from a name, cuisine, area, the OSM `diet:halal` tag, or any Google type or category, including `halal_restaurant`. Only I add entries, after checking JAKIM's MyeHalal directory.
@@ -132,7 +134,7 @@ Parked on 2026-10-28: see `docs/data/README.md`. The data and scripts stay. The 
 
 ## Won't (v1)
 
-Logins, live multiplayer rooms, storing any Google data except place IDs, scraping anything, reviews, and halal mode or the area picker beyond greater KK, typed city search (later). Point it out instead of building it if a task drifts into one of these. Nice-to-have: a price level filter, and a "report closed / suggest a place" link that creates an OpenStreetMap note.
+Logins, live multiplayer rooms, storing any Google data except place IDs, scraping anything, reviews, halal mode (deferred, see Halal), the area picker beyond greater KK, typed city search (later). Point it out instead of building it if a task drifts into one of these. Nice-to-have: a price level filter, and a "report closed / suggest a place" link that creates an OpenStreetMap note.
 
 ## Workflow
 
